@@ -24,12 +24,14 @@ class Atmosphere:
         self._conc_N_2O = conc_N_2O
         self._conc_CH_4 = conc_CH_4
 
-        self._rad_frac_0 = 0.754 #pre-industrial rad_frac based on albedo = 0.3. WHEN WE ADD ALBEDO FUNCTION THIS MUST BE CHANGED!!!!!!!!!
+        #beräknat
+        self._rad_frac_0 = 0.754 #pre-industrial rad_frac based on albedo = 0.3 and temp = 287K. ¨
+        #källa?
         self._temp_0 = 287 # pre-industrial Temp
-        #källa på nedanstående värden ?
-        self._conc_CO_2_0 = 280 #pre-industiral CO_2
-        self._conc_N_2O_0 = 270 #pre-industrial N_2O (ppb)
-        self._conc_CH_4_0 = 722 #pre-industrial CH_4 (ppb)
+        #Källa är 1750-året från historical_data_concentrations_GHG.csv
+        self._conc_CO_2_0 = 278.3 #pre-industiral CO_2 (ppm)
+        self._conc_N_2O_0 = 270.1 #pre-industrial N_2O (ppb)
+        self._conc_CH_4_0 = 729.2 #pre-industrial CH_4 (ppb)
         # dessa värden kommer från källan som heter AGUpubs "Radiative forcing for CO2 Mehtan...""
         self._a_1 = -2.4 * 10 ** (-7)
         self._b_1 = 7.2 * 10 ** (-4)
