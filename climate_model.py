@@ -1,22 +1,17 @@
 import numpy as np
 sigma = 5.67 * (10 ** (-8)) #stefan boltzmann constant
 sol_const = 1370 # solar constant
+pre_ind_temp = 286.85
+albedo = 0.3
 
 class Earth:
-    def __init__(self, surface: Surface, atmosphere: Atmosphere):
-        self._albedo = surface.get_albedo()
+    def __init__(self, atmosphere: Atmosphere):
+        self._albedo = albedo
         self._rad_frac = atmosphere.rad_frac()
 
     def mean_temp(self):
         T_0 = ((sol_const * (1-self._albedo))/(4 * sigma * (1- self._rad_frac/2))) ** 0.25
         return T_0
-
-class Surface:
-    def __init__(self):
-        self._albedo = 0.3
-    
-    def get_albedo(self):
-        return self._albedo
 
 class Atmosphere:
     def __init__(self, conc_CO_2, conc_N_2O, conc_CH_4):
@@ -25,9 +20,10 @@ class Atmosphere:
         self._conc_CH_4 = conc_CH_4
 
         #beräknat
-        self._rad_frac_0 = 0.754 #pre-industrial rad_frac based on albedo = 0.3 and temp = 287K. ¨
-        #källa?
-        self._temp_0 = 287 # pre-industrial Temp
+        self._rad_frac_0 = 2 * (1 - (sol_const * (1-albedo)) / (4 * sigma * (pre_ind_temp ** 4)))
+        
+
+        self._temp_0 = 286.85 # pre-industrial Temp
         #Källa är 1750-året från historical_data_concentrations_GHG.csv
         self._conc_CO_2_0 = 278.3 #pre-industiral CO_2 (ppm)
         self._conc_N_2O_0 = 270.1 #pre-industrial N_2O (ppb)

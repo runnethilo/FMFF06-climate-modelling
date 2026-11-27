@@ -29,16 +29,18 @@ n2o = np.array(df["N2O"].tolist())
 ch4 = np.array(df["CH4"].tolist())
 
 
-S = Surface()
-
 temp_list = []
 for i in range(len(co2)):
     atmosphere_insert = Atmosphere(co2[i], n2o[i], ch4[i])
-    E = Earth(S, atmosphere_insert)
+    E = Earth(atmosphere_insert)
     temp_list.append(E.mean_temp())
 
-plt.plot(year, temp_list, '+', color = 'red', scalex= True, scaley= True)
-plt.plot(real_year_list, real_temp_array, 'x', color = 'green')
+plt.plot(year, temp_list, '+', color = 'red', scalex= True, scaley= True, label = "Modell")
+plt.plot(real_year_list, real_temp_array, 'x', color = 'green', label = "Riktig data")
+plt.legend()
+plt.xlabel("År")
+plt.ylabel("Temperatur (Kelvin)")
+plt.title("Modellerad respektive observerad global medeltemperatur")
 plt.grid()
 plt.show()
 
