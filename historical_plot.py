@@ -12,6 +12,17 @@ df = df.apply(pd.to_numeric, errors="coerce").dropna()
 df = df.drop(0)
 
 
+
+df_temp = pd.read_csv("data/gistemp_global.csv", on_bad_lines="skip", usecols = ["Year", "J-D"])
+
+real_temp_list = df_temp["J-D"].to_list()
+real_temp_array =  np.array(real_temp_list)
+real_temp_array = pd.to_numeric(real_temp_array, errors= "coerce")
+
+real_temp_array = real_temp_array + 287.15
+real_year_list = df_temp["Year"].to_list()
+
+
 year = np.array(df["YYYY"].tolist())
 co2 = np.array(df["CO2"].tolist())
 n2o = np.array(df["N2O"].tolist())
@@ -26,10 +37,8 @@ for i in range(len(co2)):
     E = Earth(S, atmosphere_insert)
     temp_list.append(E.mean_temp())
 
-
-
 plt.plot(year, temp_list, '+', color = 'red', scalex= True, scaley= True)
+plt.plot(real_year_list, real_temp_array, 'x', color = 'green')
 plt.grid()
 plt.show()
 
-print()
