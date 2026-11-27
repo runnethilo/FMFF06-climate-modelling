@@ -73,11 +73,6 @@ class Atmosphere:
         rad_frac = self._rad_frac_0 + delta_f
         return rad_frac
 
-A = Atmosphere(427, 339.1, 1948)
-S = Surface()  
-E = Earth(S, A)
-
-print(E.mean_temp())
 
 
         

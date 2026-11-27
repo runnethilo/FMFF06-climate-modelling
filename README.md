@@ -36,11 +36,3 @@ python historical_plot.py
 ```
 
 Plotten visar modellerad temperatur (röda +) och uppmätt temperatur (gröna x) över tid.
-
-## Läget just nu
-
-Det är fortfarande work in progress. Lite saker att ha koll på:
-
-- Några konstanter är uppskattade/justerade för hand, och en del av dem saknar ännu källa (se kommentarer i koden).
-- GISTEMP-datan är avvikelser från ett medelvärde, och vi lägger bara på 287.15 K för att få dem i samma storleksordning som modellen.
-- `climate_model.py` skriver ut en temperatur när den importeras – det är bara en testrad.
