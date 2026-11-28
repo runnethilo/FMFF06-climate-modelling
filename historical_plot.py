@@ -28,7 +28,6 @@ co2 = np.array(df["CO2"].tolist())
 n2o = np.array(df["N2O"].tolist())
 ch4 = np.array(df["CH4"].tolist())
 
-
 temp_list = []
 for i in range(len(co2)):
     atmosphere_insert = Atmosphere(co2[i], n2o[i], ch4[i])
@@ -43,4 +42,3 @@ plt.ylabel("Temperatur (Kelvin)")
 plt.title("Modellerad respektive observerad global medeltemperatur")
 plt.grid()
 plt.show()
-
