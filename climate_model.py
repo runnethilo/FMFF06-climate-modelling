@@ -2,10 +2,9 @@ import numpy as np
 sigma = 5.67 * (10 ** (-8)) #stefan boltzmann constant
 sol_const = 1370 # solar constant
 pre_ind_temp = 286.85
-albedo = 0.3
 
 class Earth:
-    def __init__(self, atmosphere: Atmosphere):
+    def __init__(self, atmosphere: Atmosphere, albedo):
         self._albedo = albedo
         self._rad_frac = atmosphere.rad_frac()
 
@@ -14,13 +13,14 @@ class Earth:
         return T_0
 
 class Atmosphere:
-    def __init__(self, conc_CO_2, conc_N_2O, conc_CH_4):
+    def __init__(self, conc_CO_2, conc_N_2O, conc_CH_4, albedo):
         self._conc_CO_2 = conc_CO_2
         self._conc_N_2O = conc_N_2O
         self._conc_CH_4 = conc_CH_4
+        self._albedo = albedo
 
         #beräknat
-        self._rad_frac_0 = 2 * (1 - (sol_const * (1-albedo)) / (4 * sigma * (pre_ind_temp ** 4)))
+        self._rad_frac_0 = 2 * (1 - (sol_const * (1-self._albedo)) / (4 * sigma * (pre_ind_temp ** 4)))
         
 
         self._temp_0 = 286.85 # pre-industrial Temp

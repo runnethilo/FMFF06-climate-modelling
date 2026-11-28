@@ -28,13 +28,19 @@ co2 = np.array(df["CO2"].tolist())
 n2o = np.array(df["N2O"].tolist())
 ch4 = np.array(df["CH4"].tolist())
 
-temp_list = []
-for i in range(len(co2)):
-    atmosphere_insert = Atmosphere(co2[i], n2o[i], ch4[i])
-    E = Earth(atmosphere_insert)
-    temp_list.append(E.mean_temp())
 
-plt.plot(year, temp_list, '+', color = 'red', scalex= True, scaley= True, label = "Modell")
+def temp_list_albedo(albedo):
+    temp_list = []
+    for i in range(len(co2)):
+        atmosphere_insert = atmosphere_insert = Atmosphere(co2[i], n2o[i], ch4[i], albedo)
+        E = Earth(atmosphere_insert, albedo)
+        temp_list.append(E.mean_temp())
+    return temp_list
+
+temp_list_0_3 = temp_list_albedo(0.3)
+
+
+plt.plot(year, temp_list_0_3, '+', color = 'red', scalex= True, scaley= True, label = "Modell, albedo = 0.3")
 plt.plot(real_year_list, real_temp_array, 'x', color = 'green', label = "Riktig data")
 plt.legend()
 plt.xlabel("År")
