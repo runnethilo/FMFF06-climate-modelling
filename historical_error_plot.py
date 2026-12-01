@@ -12,7 +12,7 @@ df = df.drop(0)
 
 model_temp = []
 for co2, ch4, n2o in zip(df["CO2"], df["CH4"], df["N2O"]):
-    E = Earth(Atmosphere(co2, n2o, ch4))
+    E = Earth(Atmosphere(co2, n2o, ch4, 0.3), 0.3)
     model_temp.append(E.mean_temp())
 
 df_model = pd.DataFrame({"Year": df["YYYY"].astype(int).to_numpy(), "model": model_temp})
@@ -26,16 +26,23 @@ df_real["Year"] = df_real["Year"].astype(int)
 
 # --- Matcha på år och beräkna fel (modell - verklig) ---
 merged = pd.merge(df_model, df_real[["Year", "real"]], on="Year")
-merged["error"] = merged["model"] - merged["real"]
+merged["error"] = (merged["model"] - merged["real"])
 
-rmse = np.sqrt((merged["error"] ** 2).mean())
-print(f"Medelfel: {merged['error'].mean():.3f} K, RMSE: {rmse:.3f} K")
 
-plt.plot(merged["Year"], merged["error"], '+', color="blue", label="Fel (modell − observerad)")
+average_error_1880_1980 = merged.loc[merged["Year"].between(1880, 1980), "error"]
+
+average_error_1980_2019 = merged.loc[merged["Year"].between(1980, 2019), "error"]
+
+print(f'Medelfel mellan 1980 och 2019 var {average_error_1980_2019.mean()}')
+
+print(f'Medelfel mellan 1880 och 1980 var {average_error_1880_1980.mean()}')
+
+
+plt.plot(merged["Year"], merged["error"], '+', color="blue", label="Absolutfel |modell − observerad|")
 plt.axhline(0, color="black", linewidth=1)
 plt.legend()
 plt.xlabel("År")
-plt.ylabel("Fel i temperatur (Kelvin)")
-plt.title("Modellens temperaturfel jämfört med observerad global medeltemperatur")
+plt.ylabel("Absolutfel i temperatur (Kelvin)")
+plt.title("Modellens absoluta temperaturfel jämfört med observerad global medeltemperatur")
 plt.grid()
 plt.show()
